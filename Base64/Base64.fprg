@@ -1,0 +1,309 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Base64"/>
+        <attribute name="authors" value="bemxio"/>
+        <attribute name="about" value="This is free and unencumbered software released into the public domain.&#13;&#10;&#13;&#10;Anyone is free to copy, modify, publish, use, compile, sell, or&#13;&#10;distribute this software, either in source code form or as a compiled&#13;&#10;binary, for any purpose, commercial or non-commercial, and by any&#13;&#10;means.&#13;&#10;&#13;&#10;In jurisdictions that recognize copyright laws, the author or authors&#13;&#10;of this software dedicate any and all copyright interest in the&#13;&#10;software to the public domain. We make this dedication for the benefit&#13;&#10;of the public at large and to the detriment of our heirs and&#13;&#10;successors. We intend this dedication to be an overt act of&#13;&#10;relinquishment in perpetuity of all present and future rights to this&#13;&#10;software under copyright law.&#13;&#10;&#13;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,&#13;&#10;EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF&#13;&#10;MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.&#13;&#10;IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR&#13;&#10;OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,&#13;&#10;ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR&#13;&#10;OTHER DEALINGS IN THE SOFTWARE.&#13;&#10;&#13;&#10;For more information, please refer to &lt;https://unlicense.org&gt;"/>
+        <attribute name="saved" value="2026-12-13 10:54:23 AM"/>
+        <attribute name="created" value="YmVteGlvO0JFTUJPT0s7MjAyNi0xMS0wMjswMzo1MzoyOCBQTTsyNDM0"/>
+        <attribute name="edited" value="YmVteGlvO0JFTUJPT0s7MjAyNi0xMS0wMjswNTo1MzowMiBQTTszMTsyNTg3"/>
+        <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTEzOzEwOjU0OjIzIEFNOzE3MTszMjE4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;Running tests on Base64Encode...&quot;" newline="True"/>
+            <call expression="TestEncode"/>
+            <output expression="&quot;Running tests on Base64Decode...&quot;" newline="True"/>
+            <call expression="TestDecode"/>
+        </body>
+    </function>
+    <function name="ArrayRep" type="String" variable="result">
+        <parameters>
+            <parameter name="array" type="Integer" array="True"/>
+            <parameter name="size" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="index" type="Integer" array="False" size=""/>
+            <declare name="result" type="String" array="False" size=""/>
+            <assign variable="result" expression="&quot;&quot;"/>
+            <for variable="index" start="0" end="size - 1" direction="inc" step="1">
+                <assign variable="result" expression="result &amp; ToString(array[index])"/>
+                <if expression="index &lt; size - 1">
+                    <then>
+                        <assign variable="result" expression="result &amp; &quot;, &quot;"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="Base64Decode" type="None" variable="">
+        <parameters>
+            <parameter name="data" type="String" array="False"/>
+            <parameter name="result" type="Integer" array="True"/>
+            <parameter name="size" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="Constants"/>
+            <declare name="ALPHABET" type="String" array="False" size=""/>
+            <assign variable="ALPHABET" expression="&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;"/>
+            <comment text="Variables"/>
+            <declare name="i, j" type="Integer" array="False" size=""/>
+            <assign variable="i" expression="0"/>
+            <assign variable="j" expression="0"/>
+            <declare name="byte" type="Integer" array="False" size=""/>
+            <comment text="Decode a string from Base64 to an integer array"/>
+            <while expression="j &lt; size">
+                <if expression="i % 4 == 0">
+                    <then>
+                        <assign variable="byte" expression="FindChar(ALPHABET, Char(data, i)) * 4"/>
+                    </then>
+                    <else>
+                        <assign variable="result[j]" expression="byte"/>
+                        <if expression="Char(data, i) != &quot;=&quot;">
+                            <then>
+                                <assign variable="byte" expression="FindChar(ALPHABET, Char(data, i))"/>
+                            </then>
+                            <else>
+                                <assign variable="byte" expression="0"/>
+                            </else>
+                        </if>
+                        <if expression="i % 4 == 1">
+                            <then>
+                                <assign variable="result[j]" expression="result[j] + Int(byte / 16)"/>
+                                <assign variable="byte" expression="byte % 16 * 16"/>
+                            </then>
+                            <else>
+                                <if expression="i % 4 == 2">
+                                    <then>
+                                        <assign variable="result[j]" expression="result[j] + Int(byte / 4)"/>
+                                        <assign variable="byte" expression="byte % 4 * 64"/>
+                                    </then>
+                                    <else>
+                                        <assign variable="result[j]" expression="result[j] + byte"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                        <assign variable="j" expression="j + 1"/>
+                    </else>
+                </if>
+                <assign variable="i" expression="i + 1"/>
+            </while>
+        </body>
+    </function>
+    <function name="Base64Encode" type="String" variable="result">
+        <parameters>
+            <parameter name="data" type="Integer" array="True"/>
+            <parameter name="size" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="Constants"/>
+            <declare name="ALPHABET" type="String" array="False" size=""/>
+            <assign variable="ALPHABET" expression="&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;"/>
+            <comment text="Variables"/>
+            <declare name="index" type="Integer" array="False" size=""/>
+            <declare name="remainder" type="Integer" array="False" size=""/>
+            <declare name="result" type="String" array="False" size=""/>
+            <assign variable="result" expression="&quot;&quot;"/>
+            <comment text="Encode an integer array into a Base64 string"/>
+            <for variable="index" start="0" end="size - 1" direction="inc" step="1">
+                <if expression="index % 3 == 0">
+                    <then>
+                        <assign variable="result" expression="result &amp; Char(ALPHABET, Int(data[index] / 4))"/>
+                        <assign variable="remainder" expression="data[index] % 4"/>
+                    </then>
+                    <else>
+                        <if expression="index % 3 == 1">
+                            <then>
+                                <assign variable="result" expression="result &amp; Char(ALPHABET, remainder * 16 + Int(data[index] / 16))"/>
+                                <if expression="index &lt; size - 1">
+                                    <then>
+                                        <assign variable="result" expression="result &amp; Char(ALPHABET, data[index] % 16 * 4 + Int(data[index + 1] / 64))"/>
+                                    </then>
+                                    <else>
+                                        <assign variable="result" expression="result &amp; Char(ALPHABET, data[index] % 16 * 4) &amp; &quot;=&quot;"/>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <assign variable="result" expression="result &amp; Char(ALPHABET, data[index] % 64)"/>
+                            </else>
+                        </if>
+                        <assign variable="remainder" expression="-1"/>
+                    </else>
+                </if>
+            </for>
+            <if expression="remainder &gt;= 0">
+                <then>
+                    <assign variable="result" expression="result &amp; Char(ALPHABET, remainder * 16) &amp; &quot;==&quot;"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+    <function name="Base64Size" type="Integer" variable="result">
+        <parameters>
+            <parameter name="data" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="Integer" array="False" size=""/>
+            <if expression="Len(data) != 0">
+                <then>
+                    <declare name="padding" type="Integer" array="False" size=""/>
+                    <if expression="Char(data, Len(data) - 1) == &quot;=&quot;">
+                        <then>
+                            <if expression="Char(data, Len(data) - 2) == &quot;=&quot;">
+                                <then>
+                                    <assign variable="padding" expression="2"/>
+                                </then>
+                                <else>
+                                    <assign variable="padding" expression="1"/>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <assign variable="padding" expression="0"/>
+                        </else>
+                    </if>
+                    <assign variable="result" expression="Int(Len(data) * 3 / 4) - padding"/>
+                </then>
+                <else>
+                    <assign variable="result" expression="0"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="FindChar" type="Integer" variable="index">
+        <parameters>
+            <parameter name="data" type="String" array="False"/>
+            <parameter name="character" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="index" type="Integer" array="False" size=""/>
+            <assign variable="index" expression="0"/>
+            <while expression="Char(data, index) != character">
+                <assign variable="index" expression="index + 1"/>
+            </while>
+        </body>
+    </function>
+    <function name="TestDecode" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Variables"/>
+            <declare name="params" type="Integer" array="True" size="2"/>
+            <declare name="i, j" type="Integer" array="False" size=""/>
+            <declare name="size" type="Integer" array="False" size=""/>
+            <declare name="flag" type="Boolean" array="False" size=""/>
+            <assign variable="flag" expression="true"/>
+            <comment text="Calculate amount and maximum size of tests"/>
+            <call expression="TestFillParams(&quot;decode_data.txt&quot;, params)"/>
+            <comment text="Arrays"/>
+            <declare name="data" type="String" array="True" size="params[0]"/>
+            <declare name="expected" type="Integer" array="True" size="params[1]"/>
+            <declare name="actual" type="Integer" array="True" size="params[1]"/>
+            <comment text="Fill out array for decoding data"/>
+            <open expression="&quot;decode_data.txt&quot;" mode="read"/>
+            <for variable="i" start="0" end="params[0] - 1" direction="inc" step="1">
+                <read variable="data[i]"/>
+            </for>
+            <close mode="read"/>
+            <comment text="Run decoding tests"/>
+            <for variable="i" start="0" end="params[0] - 1" direction="inc" step="1">
+                <open expression="&quot;decode_expected&quot; &amp; i + 1 &amp; &quot;.txt&quot;" mode="read"/>
+                <assign variable="size" expression="0"/>
+                <while expression="!EOF()">
+                    <read variable="expected[size]"/>
+                    <assign variable="size" expression="size + 1"/>
+                </while>
+                <close mode="read"/>
+                <call expression="Base64Decode(data[i], actual, size)"/>
+                <assign variable="flag" expression="true"/>
+                <for variable="j" start="0" end="size - 1" direction="inc" step="1">
+                    <if expression="actual[j] != expected[j]">
+                        <then>
+                            <assign variable="flag" expression="false"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+                <if expression="flag">
+                    <then>
+                        <output expression="&quot;[PASS] &quot;" newline="False"/>
+                    </then>
+                    <else>
+                        <output expression="&quot;[FAIL] &quot;" newline="False"/>
+                    </else>
+                </if>
+                <output expression="&quot;Expected: &quot; &amp; ArrayRep(expected, size) &amp; &quot;; Actual: &quot; &amp; ArrayRep(actual, size)" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="TestEncode" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Variables"/>
+            <declare name="params" type="Integer" array="True" size="2"/>
+            <declare name="i, j" type="Integer" array="False" size=""/>
+            <declare name="actual" type="String" array="False" size=""/>
+            <comment text="Calculate amount and maximum size of tests"/>
+            <call expression="TestFillParams(&quot;encode_expected.txt&quot;, params)"/>
+            <comment text="Arrays"/>
+            <declare name="data" type="Integer" array="True" size="params[1]"/>
+            <declare name="expected" type="String" array="True" size="params[0]"/>
+            <comment text="Fill out array for expected encoding results"/>
+            <open expression="&quot;encode_expected.txt&quot;" mode="read"/>
+            <for variable="i" start="0" end="params[0] - 1" direction="inc" step="1">
+                <read variable="expected[i]"/>
+            </for>
+            <close mode="read"/>
+            <comment text="Run encoding tests"/>
+            <for variable="i" start="0" end="params[0] - 1" direction="inc" step="1">
+                <open expression="&quot;encode_data&quot; &amp; i + 1 &amp; &quot;.txt&quot;" mode="read"/>
+                <assign variable="j" expression="0"/>
+                <while expression="!EOF()">
+                    <read variable="data[j]"/>
+                    <assign variable="j" expression="j + 1"/>
+                </while>
+                <close mode="read"/>
+                <assign variable="actual" expression="Base64Encode(data, j)"/>
+                <if expression="actual == expected[i]">
+                    <then>
+                        <output expression="&quot;[PASS] &quot;" newline="False"/>
+                    </then>
+                    <else>
+                        <output expression="&quot;[FAIL] &quot;" newline="False"/>
+                    </else>
+                </if>
+                <output expression="&quot;Expected: &quot; &amp; expected[i] &amp; &quot;; Actual: &quot; &amp; actual" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="TestFillParams" type="None" variable="">
+        <parameters>
+            <parameter name="filename" type="String" array="False"/>
+            <parameter name="params" type="Integer" array="True"/>
+        </parameters>
+        <body>
+            <comment text="params[0] = amount of tests&#13;&#10;params[1] = maximum size of data in a test"/>
+            <declare name="data" type="String" array="False" size=""/>
+            <declare name="size" type="Integer" array="False" size=""/>
+            <assign variable="params[0]" expression="0"/>
+            <assign variable="params[1]" expression="0"/>
+            <open expression="filename" mode="read"/>
+            <while expression="!EOF()">
+                <read variable="data"/>
+                <assign variable="params[0]" expression="params[0] + 1"/>
+                <assign variable="size" expression="Base64Size(data)"/>
+                <if expression="size &gt; params[1]">
+                    <then>
+                        <assign variable="params[1]" expression="size"/>
+                    </then>
+                    <else/>
+                </if>
+            </while>
+            <close mode="read"/>
+        </body>
+    </function>
+</flowgorithm>
