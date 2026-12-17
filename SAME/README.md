@@ -1,0 +1,1 @@
+A Specific Area Message Encoding (SAME) encoder, generating a 6250 Hz 16-bit PCM WAV file based on the header provided by the user.
