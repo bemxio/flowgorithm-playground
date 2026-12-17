@@ -1,0 +1,1 @@
+A simple WAV encoder, showcased with a tone generator, taking parameters from the user and outputting the WAV file encoded in Base64.

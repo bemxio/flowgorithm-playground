@@ -1,0 +1,1 @@
+ A Base64 encoder and decoder, alongside a testing suite. Made as a way to manipulate binary data, since Flowgorithm only supports text in files. Run `generate_tests.py` beforehand to generate files with data neccesary for testing. `Base64Decode` depends on `FindChar`. 
