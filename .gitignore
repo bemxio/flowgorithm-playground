@@ -1,0 +1,8 @@
+# Test datasets
+*.txt
+
+# Base64-encoded binary files
+*.b64
+
+# Audio files
+*.wav
