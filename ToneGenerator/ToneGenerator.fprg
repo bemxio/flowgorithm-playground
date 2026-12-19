@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <flowgorithm fileversion="4.2">
     <attributes>
-        <attribute name="name" value="WAV"/>
+        <attribute name="name" value="ToneGenerator"/>
         <attribute name="authors" value="bemxio"/>
         <attribute name="about" value="This is free and unencumbered software released into the public domain.&#13;&#10;&#13;&#10;Anyone is free to copy, modify, publish, use, compile, sell, or&#13;&#10;distribute this software, either in source code form or as a compiled&#13;&#10;binary, for any purpose, commercial or non-commercial, and by any&#13;&#10;means.&#13;&#10;&#13;&#10;In jurisdictions that recognize copyright laws, the author or authors&#13;&#10;of this software dedicate any and all copyright interest in the&#13;&#10;software to the public domain. We make this dedication for the benefit&#13;&#10;of the public at large and to the detriment of our heirs and&#13;&#10;successors. We intend this dedication to be an overt act of&#13;&#10;relinquishment in perpetuity of all present and future rights to this&#13;&#10;software under copyright law.&#13;&#10;&#13;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,&#13;&#10;EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF&#13;&#10;MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.&#13;&#10;IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR&#13;&#10;OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,&#13;&#10;ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR&#13;&#10;OTHER DEALINGS IN THE SOFTWARE.&#13;&#10;&#13;&#10;For more information, please refer to &lt;https://unlicense.org&gt;"/>
-        <attribute name="saved" value="2026-12-19 10:16:13 PM"/>
+        <attribute name="saved" value="2026-12-19 10:32:09 PM"/>
         <attribute name="created" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE2OzA4OjMxOjM0IFBNOzMwMjg="/>
         <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE2OzA4OjMyOjQwIFBNOzE7YmVteGlvO0JFTUJPT0s7MjAyNi0xMS0wMjswMzo1MzoyOCBQTTtCYXNlNjQuZnByZzs2NjQ4"/>
-        <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE5OzEwOjE2OjEzIFBNOzEwNzszMjM1"/>
+        <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE5OzEwOjMyOjA5IFBNOzEwODszMjM5"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
