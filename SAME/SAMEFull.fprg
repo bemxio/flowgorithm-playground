@@ -4,11 +4,11 @@
         <attribute name="name" value="SAMEFull"/>
         <attribute name="authors" value="bemxio"/>
         <attribute name="about" value="This is free and unencumbered software released into the public domain.&#13;&#10;&#13;&#10;Anyone is free to copy, modify, publish, use, compile, sell, or&#13;&#10;distribute this software, either in source code form or as a compiled&#13;&#10;binary, for any purpose, commercial or non-commercial, and by any&#13;&#10;means.&#13;&#10;&#13;&#10;In jurisdictions that recognize copyright laws, the author or authors&#13;&#10;of this software dedicate any and all copyright interest in the&#13;&#10;software to the public domain. We make this dedication for the benefit&#13;&#10;of the public at large and to the detriment of our heirs and&#13;&#10;successors. We intend this dedication to be an overt act of&#13;&#10;relinquishment in perpetuity of all present and future rights to this&#13;&#10;software under copyright law.&#13;&#10;&#13;&#10;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,&#13;&#10;EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF&#13;&#10;MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.&#13;&#10;IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR&#13;&#10;OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,&#13;&#10;ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR&#13;&#10;OTHER DEALINGS IN THE SOFTWARE.&#13;&#10;&#13;&#10;For more information, please refer to &lt;https://unlicense.org&gt;"/>
-        <attribute name="saved" value="2026-12-21 12:43:24 AM"/>
+        <attribute name="saved" value="2026-12-21 12:52:55 AM"/>
         <attribute name="created" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE2OzA4OjMxOjM0IFBNOzMwMjg="/>
         <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE2OzA4OjMyOjQwIFBNOzE7YmVteGlvO0JFTUJPT0s7MjAyNi0xMS0wMjswMzo1MzoyOCBQTTtCYXNlNjQuZnByZzs2NjQ4"/>
         <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE5OzEwOjQ0OjAyIFBNOzU7ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTE2OzA4OjMxOjM0IFBNO1RvbmVHZW5lcmF0b3IuZnByZzs4MDk5"/>
-        <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTIxOzEyOjQzOjI0IEFNOzE1ODszMjIz"/>
+        <attribute name="edited" value="ZmFnZ290O0RFU0tUT1AtTlNGU0xVNzsyMDI2LTEyLTIxOzEyOjUyOjU1IEFNOzE2MjszMjIy"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -24,6 +24,12 @@
             <input variable="headerText"/>
             <output expression="&quot;Enter output filename (e.g. &quot; &amp; ToChar(34) &amp; &quot;message.wav.b64&quot; &amp; ToChar(34) &amp; &quot;):&quot;" newline="True"/>
             <input variable="filename"/>
+            <if expression="filename == &quot;&quot;">
+                <then>
+                    <assign variable="filename" expression="&quot;message.wav.b64&quot;"/>
+                </then>
+                <else/>
+            </if>
             <comment text="Constants"/>
             <declare name="headerLength, tailLength" type="Real" array="False" size=""/>
             <assign variable="headerLength" expression="0.00192 * 8 * (16 + Len(headerText))"/>
@@ -44,14 +50,14 @@
             <for variable="index" start="1" end="3" direction="inc" step="1">
                 <call expression="Copy(header, samples, position * sampleRate, Size(header))"/>
                 <assign variable="position" expression="position + headerLength"/>
-                <call expression="Silence(1.0, position, amplitude, sampleRate, samples)"/>
+                <call expression="Silence(1.0, position, sampleRate, samples)"/>
                 <assign variable="position" expression="position + 1.0"/>
             </for>
             <comment text="Copy tail three times with silence in-between at end"/>
             <for variable="index" start="1" end="3" direction="inc" step="1">
                 <call expression="Copy(tail, samples, position * sampleRate, Size(tail))"/>
                 <assign variable="position" expression="position + tailLength"/>
-                <call expression="Silence(1.0, position, amplitude, sampleRate, samples)"/>
+                <call expression="Silence(1.0, position, sampleRate, samples)"/>
                 <assign variable="position" expression="position + 1.0"/>
             </for>
             <comment text="Create WAV out of raw PCM samples"/>
@@ -173,7 +179,7 @@
             <declare name="byteIndex, bitIndex" type="Integer" array="False" size=""/>
             <assign variable="position" expression="0.0"/>
             <assign variable="header" expression="&quot;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&#171;&quot; &amp; header"/>
-            <comment text="Encode each character in header into ASFK"/>
+            <comment text="Encode each character in header into AFSK"/>
             <for variable="byteIndex" start="0" end="Len(header) - 1" direction="inc" step="1">
                 <assign variable="byte" expression="ToCode(Char(header, byteIndex))"/>
                 <for variable="bitIndex" start="0" end="7" direction="inc" step="1">
@@ -188,6 +194,20 @@
                     <assign variable="byte" expression="Int(byte / 2)"/>
                     <assign variable="position" expression="position + 0.00192"/>
                 </for>
+            </for>
+        </body>
+    </function>
+    <function name="Silence" type="None" variable="">
+        <parameters>
+            <parameter name="duration" type="Real" array="False"/>
+            <parameter name="position" type="Real" array="False"/>
+            <parameter name="sampleRate" type="Integer" array="False"/>
+            <parameter name="samples" type="Integer" array="True"/>
+        </parameters>
+        <body>
+            <declare name="index" type="Integer" array="False" size=""/>
+            <for variable="index" start="0" end="Int(duration * sampleRate) - 1" direction="inc" step="1">
+                <assign variable="samples[position * sampleRate + index]" expression="0"/>
             </for>
         </body>
     </function>
@@ -219,34 +239,6 @@
             <for variable="index" start="0" end="Int(duration * sampleRate) - 1" direction="inc" step="1">
                 <assign variable="sample" expression="Sin(2 * pi * frequency * index / sampleRate) * amplitude"/>
                 <assign variable="samples[position * sampleRate + index]" expression="Int(sample * 32767)"/>
-            </for>
-        </body>
-    </function>
-    <function name="Silence" type="None" variable="">
-        <parameters>
-            <parameter name="duration" type="Real" array="False"/>
-            <parameter name="position" type="Real" array="False"/>
-            <parameter name="amplitude" type="Real" array="False"/>
-            <parameter name="sampleRate" type="Integer" array="False"/>
-            <parameter name="samples" type="Integer" array="True"/>
-        </parameters>
-        <body>
-            <if expression="amplitude &gt; 1.0">
-                <then>
-                    <assign variable="amplitude" expression="1.0"/>
-                </then>
-                <else>
-                    <if expression="amplitude &lt; 0.0">
-                        <then>
-                            <assign variable="amplitude" expression="0.0"/>
-                        </then>
-                        <else/>
-                    </if>
-                </else>
-            </if>
-            <declare name="index" type="Integer" array="False" size=""/>
-            <for variable="index" start="0" end="Int(duration * sampleRate) - 1" direction="inc" step="1">
-                <assign variable="samples[position * sampleRate + index]" expression="0"/>
             </for>
         </body>
     </function>
