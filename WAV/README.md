@@ -1,0 +1,1 @@
+A simple WAV encoder, alongside a sine wave tone generator, taking parameters from the user and writing a file the data encoded in Base64.
